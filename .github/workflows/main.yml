@@ -1,0 +1,20 @@
+name: Custom Action Demo
+on:
+  push:
+    branches:
+      - main
+
+jobs:
+  greet-job:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+      - name: Calling custom action yml
+        id: greet
+        uses: ./   # use ./action.yml
+        with:
+          username: foo
+      - name: Use Action output
+        run: echo "Action says - ${{ steps.greet.outputs.message}}"
+        
